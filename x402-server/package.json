@@ -1,0 +1,16 @@
+{
+  "name": "aramid-resource-server",
+  "type": "module",
+  "dependencies": {
+    "@coinbase/cdp-sdk": "^1.34.0",
+    "body-parser": "^2.2.0",
+    "dotenv": "^17.2.1",
+    "ethers": "^6.15.0",
+    "express": "^5.1.0",
+    "x402-express": "^0.5.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

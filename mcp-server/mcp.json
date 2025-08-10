@@ -1,0 +1,36 @@
+{
+  "name": "x402-usdc-bridge",
+  "description": "Bridge USDC from Base Mainnet to Algorand or Voi via Aramid",
+  "tools": [
+    {
+      "name": "bridge_usdc",
+      "description": "Bridge USDC to Algorand or Voi. Input: chain (algorand|voi), amount, destinationAddress, and optional memo.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": ["algorand", "voi"],
+            "description": "Destination chain: must be 'algorand' or 'voi'."
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$",
+            "description": "Positive amount of USDC to bridge, e.g. '5.25'. Must be greater than 0."
+          },
+          "destinationAddress": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Destination AVM address. Must be a valid Algorand or Voi address."
+          },
+          "memo": {
+            "type": "string",
+            "description": "Optional memo for the transfer"
+          }
+        },
+        "required": ["chain", "amount", "destinationAddress"]
+      }
+    }
+  ]
+}
+
