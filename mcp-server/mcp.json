@@ -30,6 +30,39 @@
         },
         "required": ["chain", "amount", "destinationAddress"]
       }
+    },
+    {
+      "name": "check_bridge_status",
+      "description": "Check destination-chain confirmation for a prior bridge by searching Algorand/Voi indexers for the Aramid confirmation note containing the given Base tx hash.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": ["algorand", "voi"],
+            "description": "Destination chain to search"
+          },
+          "sourceTxId": {
+            "type": "string",
+            "minLength": 66,
+            "maxLength": 66,
+            "description": "Source Base transaction hash (0x...) returned when the bridge was submitted."
+          },
+          "lookbackMinutes": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1440,
+            "description": "Minutes to search back from now; defaults to 30."
+          },
+          "maxPages": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional pagination cap; defaults to 10 pages of 50 results each."
+          }
+        },
+        "required": ["chain", "sourceTxId"]
+      }
     }
   ]
 }
